@@ -27,7 +27,15 @@
                                         <div class="rounded-circle p-1 bg-white shadow"
                                             style="width: 150px; height: 150px;">
                                             <div class="rounded-circle overflow-hidden h-100 w-100">
-                                                <img src="{{ $user->profile_picture ? asset('storage/profile_pictures/' . $user->profile_picture) : asset('img/default-profile.jpg') }}"
+
+                                            @php
+                $pic = auth()->user()->profile_picture;
+                $isUrl = filter_var($pic, FILTER_VALIDATE_URL);
+                @endphp
+
+                                                <img src="{{ $isUrl ? $pic 
+                        : ($pic ? asset('storage/profile_pictures/' . $pic) : asset('dashmin/img/user.png')) 
+                        }}"
                                                     alt="Foto Profil"
                                                     style="object-fit: cover; transition: transform 0.3s ease; width: 100%; height: 100%;">
                                             </div>

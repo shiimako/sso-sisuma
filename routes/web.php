@@ -29,6 +29,7 @@ use App\Http\Controllers\Dosen_Wali\PengunduranDiriController as DosenWaliPengun
 use App\Http\Controllers\Bagian_Keuangan\PengunduranDiriController as BagianKeuanganPengunduranDiriController;
 use App\Http\Controllers\Bagian_Perpustakaan\PengunduranDiriController as BagianPerpustakaanPengunduranDiriController;
 
+Route::get('/portal/login', [App\Http\Controllers\SSOController::class, 'HandleSSO'])->name('sso.handle');
 Route::get('/', [HomeController::class, 'index'])->middleware('auth');
 Route::get('/logout', function () {
     return redirect('/login');

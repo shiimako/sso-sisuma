@@ -8,12 +8,15 @@
         </a>
         <div class="d-flex align-items-center ms-4 mb-4">
             <div class="position-relative">
+                @php
+                $pic = auth()->user()->profile_picture;
+                $isUrl = filter_var($pic, FILTER_VALIDATE_URL);
+                @endphp
+
                 <img class="rounded-circle"
-                    src="{{ asset(
-                        auth()->user()->profile_picture
-                            ? asset('storage/profile_pictures/' . auth()->user()->profile_picture)
-                            : asset('dashmin/img/user.png'),
-                    ) }}"
+                    src="{{ $isUrl ? $pic 
+                        : ($pic ? asset('storage/profile_pictures/' . $pic) : asset('dashmin/img/user.png')) 
+                        }}"
                     alt="" style="width: 40px; height: 40px;">
                 <div
                     class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1">

@@ -26,9 +26,17 @@
                             <div class="mb-4 text-center">
                                 <div class="position-relative d-inline-block mb-3">
                                     @if ($users->profile_picture)
+
+                                        @php
+                $pic = auth()->user()->profile_picture;
+                $isUrl = filter_var($pic, FILTER_VALIDATE_URL);
+                @endphp
+
                                         <div class="rounded-circle overflow-hidden"
                                             style="width: 100px; height: 100px; border: 2px solid #f8f9fa;">
-                                            <img src="{{ asset('storage/profile_pictures/' . $users->profile_picture) }}"
+                                            <img src="{{ $isUrl ? $pic 
+                        : ($pic ? asset('storage/profile_pictures/' . $pic) : asset('dashmin/img/user.png')) 
+                        }}"
                                                 alt="Profile Picture" class="w-100 h-100" style="object-fit: cover;">
                                         </div>
                                     @else

@@ -9,10 +9,16 @@
     <div class="navbar-nav align-items-center ms-auto">
         <div class="nav-item dropdown">
             <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+
+                @php
+                $pic = auth()->user()->profile_picture;
+                $isUrl = filter_var($pic, FILTER_VALIDATE_URL);
+                @endphp
+
                 <img class="rounded-circle me-lg-2"
-                    src="{{ auth()->user()->profile_picture
-                        ? asset('storage/profile_pictures/' . auth()->user()->profile_picture)
-                        : asset('dashmin/img/user.png') }}"
+                    src="{{ $isUrl ? $pic 
+                        : ($pic ? asset('storage/profile_pictures/' . $pic) : asset('dashmin/img/user.png')) 
+                        }}"
                     alt="" style="width: 40px; height: 40px;">
                 <span class="d-none d-lg-inline-flex">{{ auth()->user()->nama_pemilik }}</span>
             </a>
